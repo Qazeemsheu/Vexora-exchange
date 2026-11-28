@@ -1,11 +1,315 @@
 
-@media(max-width:900px) {
+/* =========================================
+   VEXORA EXCHANGE - RESPONSIVE LAYOUT
+========================================= */
+
+/* Prevent unwanted horizontal scrolling */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.app-shell,
+.main-shell,
+.page-area {
+    min-width: 0;
+    width: 100%;
+}
+
+.main-shell {
+    flex: 1;
+}
+
+.page-area {
+    overflow-x: hidden;
+}
+
+.page-area > div {
+    min-width: 0;
+    width: 100%;
+}
+
+/* Desktop navigation */
+.mobile-menu,
+.mobile-sidebar,
+.mobile-scrim,
+.mobile-close {
+    display: none;
+}
+
+/* Keep page content from forcing the layout wider */
+.page-area img,
+.page-area svg {
+    max-width: 100%;
+}
+
+.page-area input,
+.page-area select,
+.page-area textarea,
+.page-area button {
+    max-width: 100%;
+}
+
+.page-area > div > * {
+    min-width: 0;
+}
+
+/* =========================================
+   TABLET - 900px
+========================================= */
+
+@media (max-width: 900px) {
+    .desktop-sidebar {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .app-shell {
+        display: flex;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    .main-shell {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .topbar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .topbar-left {
+        min-width: 0;
+    }
+
+    .topbar-left > div {
+        min-width: 0;
+    }
+
+    .page-area {
+        width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .mobile-scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(3px);
+    }
+
+    .mobile-sidebar {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1001;
+        width: min(300px, 88vw);
+        min-height: 100dvh;
+        padding: 20px 16px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background: var(--sidebar-bg, var(--card-bg, #ffffff));
+        box-shadow: 12px 0 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .mobile-sidebar .brand-row {
+        padding-right: 34px;
+    }
+
+    .mobile-sidebar .brand-copy {
+        display: flex;
+    }
+
+    .mobile-sidebar .sidebar-collapse {
+        display: none;
+    }
+
+    .mobile-sidebar .nav-label {
+        display: block;
+    }
+
+    .mobile-sidebar .nav-link {
+        justify-content: flex-start;
+    }
+
+    .mobile-sidebar .nav-link span {
+        display: inline;
+    }
+
+    .mobile-sidebar .sidebar-bottom {
+        display: block;
+        margin-top: auto;
+    }
+
+    .mobile-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 17px;
+        right: 14px;
+        z-index: 2;
+    }
+
+    /* Dashboard */
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .content-grid,
+    .calculator-layout,
+    .engineering-grid,
+    .currency-layout,
+    .crypto-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .welcome-art {
+        margin-right: 0;
+    }
+
+    /* Scientific calculator */
     .scientific-workspace {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .scientific-side-panel {
+        width: 100%;
+    }
+
+    /* Engineering calculator */
+    .engineering-grid {
+        align-items: start;
+    }
+
+    .engineering-panel,
+    .unit-panel {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Currency and crypto */
+    .currency-lower,
+    .crypto-lower {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
-@media(max-width:650px) {
+/* =========================================
+   MOBILE - 700px
+========================================= */
+
+@media (max-width: 700px) {
+    .topbar {
+        min-height: 66px;
+        padding: 10px 14px;
+        gap: 10px;
+    }
+
+    .topbar-left {
+        gap: 10px;
+    }
+
+    .breadcrumb {
+        font-size: 11px;
+    }
+
+    .topbar-title {
+        font-size: 17px;
+    }
+
+    .topbar-actions {
+        gap: 8px;
+    }
+
+    .live-pill {
+        display: none;
+    }
+
+    .theme-toggle {
+        padding: 9px;
+        gap: 0;
+    }
+
+    .theme-toggle span {
+        display: none;
+    }
+
+    .page-area {
+        padding: 18px 14px;
+    }
+
+    .app-footer {
+        padding: 16px 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    /* Dashboard */
+    .welcome-banner {
+        padding: 24px;
+        min-height: 200px;
+    }
+
+    .welcome-art {
+        display: none;
+    }
+
+    .welcome-banner h1 {
+        font-size: 25px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .content-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tool-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* About page */
+    .about-hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 20px;
+    }
+
+    .about-values,
+    .about-feature-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Scientific calculator */
     .scientific-toolbar {
         flex-direction: column;
         align-items: stretch;
@@ -16,10 +320,224 @@
     }
 
     .scientific-keypad {
-        grid-template-columns: repeat(4,minmax(0,1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .scientific-function-grid {
-        grid-template-columns: repeat(4,minmax(0,1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .scientific-display {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .scientific-expression,
+    .scientific-answer {
+        overflow-wrap: anywhere;
+    }
+
+    /* Engineering calculator */
+    .engineering-search {
+        padding: 13px;
+    }
+
+    .engineering-search-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .engineering-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        max-width: 100%;
+        padding-bottom: 7px;
+        scrollbar-width: thin;
+    }
+
+    .engineering-tabs button {
+        flex-shrink: 0;
+    }
+
+    .tool-choice-grid,
+    .input-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .engineering-panel,
+    .unit-panel {
+        padding: 16px;
+    }
+
+    .result-panel {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .unit-select-row {
+        grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    /* Currency and crypto */
+    .currency-lower,
+    .crypto-lower {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .converter-panel {
+        padding: 16px;
+    }
+
+    .converter-topline {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .currency-pair,
+    .crypto-pair {
+        grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
+        gap: 8px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE - 420px
+========================================= */
+
+@media (max-width: 420px) {
+    .page-area {
+        padding: 14px 10px;
+    }
+
+    .topbar {
+        padding: 9px 10px;
+    }
+
+    .topbar-title {
+        font-size: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .welcome-banner {
+        padding: 18px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 22px;
+    }
+
+    .scientific-panel {
+        padding: 12px;
+    }
+
+    .scientific-keypad {
+        gap: 6px;
+    }
+
+    .scientific-key {
+        min-width: 0;
+        padding: 10px 3px;
+        font-size: 13px;
+    }
+
+    .scientific-function-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .engineering-search-input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .engineering-panel,
+    .unit-panel {
+        padding: 13px;
+    }
+
+    .unit-select-row {
+        grid-template-columns: minmax(0, 1fr) 27px minmax(0, 1fr);
+        gap: 4px;
+    }
+
+    .currency-pair,
+    .crypto-pair {
+        grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    .swap-button {
+        width: 32px;
+        height: 32px;
+    }
+
+    .form-actions button {
+        flex: 1 1 auto;
+    }
+}
+
+/* =========================================
+   VERY SMALL MOBILE - 350px
+========================================= */
+
+@media (max-width: 350px) {
+    .page-area {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .topbar-title {
+        font-size: 14px;
+    }
+
+    .stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .scientific-keypad {
+        gap: 4px;
+    }
+
+    .scientific-key {
+        font-size: 12px;
+        padding: 9px 2px;
+    }
+
+    .scientific-function-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Fix unnecessary left space on mobile */
+@media (max-width: 900px) {
+    .app-shell,
+    .app-shell.sidebar-is-collapsed {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .main-shell {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    .page-area {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0 !important;
+        padding-left: 14px;
+        padding-right: 14px;
     }
 }
